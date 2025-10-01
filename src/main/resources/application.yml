@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: schedule-query-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: schedule-query-service
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/schedule_query}
+      uuid-representation: standard
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+logging:
+  level:
+    grewmeet.schedulequeryservice: INFO
