@@ -1,0 +1,17 @@
+package grewmeet.schedulequeryservice.event.schema;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public record ScheduleUpdated(
+        UUID scheduleId,
+        UUID ownerId,
+        String title,
+        String description,
+        LocalDateTime startAt,
+        LocalDateTime endAt,
+        String source,
+        long version,
+        LocalDateTime occurredAt
+) {}
+
