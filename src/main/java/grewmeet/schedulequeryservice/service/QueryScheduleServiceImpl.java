@@ -36,6 +36,8 @@ public class QueryScheduleServiceImpl implements QueryScheduleService {
 
     @Override
     public Page<ScheduleResponse> getAllByOwner(UUID ownerId, Pageable pageable) {
-        return null;
+        return scheduleRepository
+                .findByOwnerId(ownerId, pageable)
+                .map(ScheduleResponse::from);
     }
 }
