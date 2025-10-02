@@ -82,5 +82,9 @@ public class ProjectionServiceImpl implements ProjectionService {
     @Override
     public void applyDeleted(UUID scheduleId,
                              long version) {
+        Query q = new Query()
+                .addCriteria(Criteria.where("_id").is(scheduleId))
+                .addCriteria(Criteria.where("eventVersion").lt(version));
+        mongoTemplate.remove(q, ScheduleDocument.class);
     }
 }
