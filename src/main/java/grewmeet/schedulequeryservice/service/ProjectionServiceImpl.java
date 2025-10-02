@@ -58,6 +58,25 @@ public class ProjectionServiceImpl implements ProjectionService {
                              String source,
                              long version,
                              LocalDateTime occurredAt) {
+        Query q = new Query()
+                .addCriteria(Criteria.where("_id").is(scheduleId))
+                .addCriteria(new Criteria().orOperator(
+                        Criteria.where("eventVersion").lt(version),
+                        Criteria.where("eventVersion").exists(false)
+                ));
+
+        Update u = new Update()
+                .set("ownerId", ownerId)
+                .set("title", title)
+                .set("description", description)
+                .set("startAt", startAt)
+                .set("endAt", endAt)
+                .set("source", source)
+                .set("eventVersion", version)
+                .set("occurredAt", occurredAt)
+                .set("updatedAt", LocalDateTime.now());
+
+        mongoTemplate.upsert(q, u, ScheduleDocument.class);
     }
 
     @Override
