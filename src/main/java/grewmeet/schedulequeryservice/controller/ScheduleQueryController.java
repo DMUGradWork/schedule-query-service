@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,11 +29,14 @@ public class ScheduleQueryController {
     private final QueryScheduleService queryScheduleService;
 
     @GetMapping("/{scheduleId}")
-    public ResponseEntity<ScheduleResponse> getOne(
+    public ResponseEntity<?> getOne(
             @RequestHeader("X-Owner-Id") UUID ownerId,
             @PathVariable UUID scheduleId
     ) {
         ScheduleResponse response = queryScheduleService.getById(scheduleId, ownerId);
+        if (response == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("스케쥴이 없습니다");
+        }
         return ResponseEntity.ok(response);
     }
 
