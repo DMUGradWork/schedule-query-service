@@ -32,7 +32,7 @@ public class ScheduleQueryController {
             @RequestHeader("X-Owner-Id") UUID ownerId,
             @PathVariable UUID scheduleId
     ) {
-        ScheduleResponse response = queryScheduleService.getById(scheduleId);
+        ScheduleResponse response = queryScheduleService.getById(scheduleId, ownerId);
         return ResponseEntity.ok(response);
     }
 

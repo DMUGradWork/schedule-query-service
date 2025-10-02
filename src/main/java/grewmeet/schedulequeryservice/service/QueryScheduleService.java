@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public interface QueryScheduleService {
-    ScheduleResponse getById(UUID scheduleId);
+    ScheduleResponse getById(UUID scheduleId, UUID ownerId);
 
     Page<ScheduleResponse> getByOwnerOnDay(UUID ownerId, LocalDateTime day, Pageable pageable);
 

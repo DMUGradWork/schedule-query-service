@@ -13,6 +13,8 @@ public interface ScheduleRepository extends MongoRepository<ScheduleDocument, UU
 
     Optional<ScheduleDocument> findById(UUID id);
 
+    Optional<ScheduleDocument> findByIdAndOwnerId(UUID id, UUID ownerId);
+
     Page<ScheduleDocument> findByOwnerIdAndStartAtBetween(UUID ownerId, LocalDateTime from, LocalDateTime to, Pageable pageable);
 
     Page<ScheduleDocument> findByOwnerId(UUID ownerId, Pageable pageable);

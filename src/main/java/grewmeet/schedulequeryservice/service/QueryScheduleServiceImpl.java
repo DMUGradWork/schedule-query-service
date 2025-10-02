@@ -17,9 +17,9 @@ public class QueryScheduleServiceImpl implements QueryScheduleService {
     private final ScheduleRepository scheduleRepository;
 
     @Override
-    public ScheduleResponse getById(UUID scheduleId) {
+    public ScheduleResponse getById(UUID scheduleId, UUID ownerId) {
         return scheduleRepository
-                .findById(scheduleId)
+                .findByIdAndOwnerId(scheduleId, ownerId)
                 .map(ScheduleResponse::from)
                 .orElse(null);
     }
