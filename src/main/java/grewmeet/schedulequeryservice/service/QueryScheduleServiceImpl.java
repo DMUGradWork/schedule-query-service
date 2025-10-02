@@ -26,7 +26,13 @@ public class QueryScheduleServiceImpl implements QueryScheduleService {
 
     @Override
     public Page<ScheduleResponse> getByOwnerOnDay(UUID ownerId, LocalDateTime day, Pageable pageable) {
-        return null;
+        if (day == null) {
+            return Page.empty(pageable);
+        }
+        LocalDateTime end = day.plusDays(1).minusNanos(1);
+        return scheduleRepository
+                .findByOwnerIdAndStartAtBetween(ownerId, day, end, pageable)
+                .map(ScheduleResponse::from);
     }
 
     @Override
