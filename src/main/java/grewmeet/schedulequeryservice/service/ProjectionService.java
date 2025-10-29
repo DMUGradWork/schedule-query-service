@@ -12,6 +12,8 @@ public interface ProjectionService {
             LocalDateTime startAt,
             LocalDateTime endAt,
             String source,
+            UUID studyGroupId,
+            UUID meetingId,
             long version,
             LocalDateTime occurredAt
     );
@@ -24,6 +26,8 @@ public interface ProjectionService {
             LocalDateTime startAt,
             LocalDateTime endAt,
             String source,
+            UUID studyGroupId,
+            UUID meetingId,
             long version,
             LocalDateTime occurredAt
     );

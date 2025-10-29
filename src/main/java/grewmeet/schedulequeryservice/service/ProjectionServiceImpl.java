@@ -25,6 +25,8 @@ public class ProjectionServiceImpl implements ProjectionService {
                              LocalDateTime startAt,
                              LocalDateTime endAt,
                              String source,
+                             UUID studyGroupId,
+                             UUID meetingId,
                              long version,
                              LocalDateTime occurredAt) {
         Query q = new Query()
@@ -41,6 +43,8 @@ public class ProjectionServiceImpl implements ProjectionService {
                 .set("startAt", startAt)
                 .set("endAt", endAt)
                 .set("source", source)
+                .set("studyGroupId", studyGroupId)
+                .set("meetingId", meetingId)
                 .set("eventVersion", version)
                 .set("occurredAt", occurredAt)
                 .set("updatedAt", LocalDateTime.now());
@@ -56,6 +60,8 @@ public class ProjectionServiceImpl implements ProjectionService {
                              LocalDateTime startAt,
                              LocalDateTime endAt,
                              String source,
+                             UUID studyGroupId,
+                             UUID meetingId,
                              long version,
                              LocalDateTime occurredAt) {
         Query q = new Query()
@@ -72,6 +78,8 @@ public class ProjectionServiceImpl implements ProjectionService {
                 .set("startAt", startAt)
                 .set("endAt", endAt)
                 .set("source", source)
+                .set("studyGroupId", studyGroupId)
+                .set("meetingId", meetingId)
                 .set("eventVersion", version)
                 .set("occurredAt", occurredAt)
                 .set("updatedAt", LocalDateTime.now());

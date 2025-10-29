@@ -11,6 +11,8 @@ public record ScheduleUpdated(
         LocalDateTime startAt,
         LocalDateTime endAt,
         String source,
+        UUID studyGroupId,
+        UUID meetingId,
         long version,
         LocalDateTime occurredAt
 ) {}

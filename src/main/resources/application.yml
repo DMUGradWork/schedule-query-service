@@ -1,3 +1,6 @@
+server:
+  port: 8082
+
 spring:
   application:
     name: schedule-query-service
@@ -5,15 +8,17 @@ spring:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:
       group-id: schedule-query-service
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
-        spring.json.trusted.packages: grewmeet.schedulequeryservice.event.schema
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.trusted.packages: '*'
         spring.json.use.type.headers: true
-        spring.json.ignore.type.headers: false
+        spring.json.type.mapping: ScheduleCreated:grewmeet.schedulequeryservice.event.schema.ScheduleCreated,ScheduleUpdated:grewmeet.schedulequeryservice.event.schema.ScheduleUpdated,ScheduleDeleted:grewmeet.schedulequeryservice.event.schema.ScheduleDeleted,grewmeet.schedulecommandservice.event.schema.ScheduleCreated:grewmeet.schedulequeryservice.event.schema.ScheduleCreated,grewmeet.schedulecommandservice.event.schema.ScheduleUpdated:grewmeet.schedulequeryservice.event.schema.ScheduleUpdated,grewmeet.schedulecommandservice.event.schema.ScheduleDeleted:grewmeet.schedulequeryservice.event.schema.ScheduleDeleted
   data:
     mongodb:
-      uri: ${MONGODB_URI:mongodb://localhost:27017/schedule_query}
+      uri: ${MONGODB_URI:mongodb://root:root@localhost:27017/schedule_query?authSource=admin}
       uuid-representation: standard
   jackson:
     serialization:
@@ -23,3 +28,4 @@ spring:
 logging:
   level:
     grewmeet.schedulequeryservice: INFO
+

@@ -5,10 +5,12 @@ import grewmeet.schedulequeryservice.event.schema.ScheduleDeleted;
 import grewmeet.schedulequeryservice.event.schema.ScheduleUpdated;
 import grewmeet.schedulequeryservice.service.ProjectionService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaHandler;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 @KafkaListener(topics = "schedule.events", groupId = "schedule-query-service")
@@ -18,6 +20,7 @@ public class ScheduleEventListener {
 
     @KafkaHandler
     public void onCreated(ScheduleCreated event) {
+        log.info("Created event from : {}", event.scheduleId());
         projectionService.applyCreated(
                 event.scheduleId(),
                 event.ownerId(),
@@ -26,6 +29,8 @@ public class ScheduleEventListener {
                 event.startAt(),
                 event.endAt(),
                 event.source(),
+                event.studyGroupId(),
+                event.meetingId(),
                 event.version(),
                 event.occurredAt()
         );
@@ -41,6 +46,8 @@ public class ScheduleEventListener {
                 event.startAt(),
                 event.endAt(),
                 event.source(),
+                event.studyGroupId(),
+                event.meetingId(),
                 event.version(),
                 event.occurredAt()
         );

@@ -25,6 +25,9 @@ public class ScheduleDocument {
     private final LocalDateTime endAt;
     private final String source;
 
+    private final UUID studyGroupId;  // STUDY source용 필드 (nullable)
+    private final UUID meetingId;     // STUDY source용 필드 (nullable)
+
     private final long eventVersion;
     private final LocalDateTime occurredAt;
     private final LocalDateTime updatedAt;
