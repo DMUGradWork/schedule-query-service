@@ -14,10 +14,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 @RestController
@@ -30,7 +28,7 @@ public class ScheduleQueryController {
 
     @GetMapping("/{scheduleId}")
     public ResponseEntity<?> getOne(
-            @RequestHeader("X-Owner-Id") UUID ownerId,
+            @RequestHeader("X-User-Id") UUID ownerId,
             @PathVariable UUID scheduleId
     ) {
         ScheduleResponse response = queryScheduleService.getById(scheduleId, ownerId);
@@ -42,7 +40,7 @@ public class ScheduleQueryController {
 
     @GetMapping
     public ResponseEntity<Page<ScheduleResponse>> getByDay(
-            @RequestHeader("X-Owner-Id") UUID ownerId,
+            @RequestHeader("X-User-Id") UUID ownerId,
             ScheduleDayRequest request,
             @PageableDefault(sort = "startAt") Pageable pageable
     ) {
@@ -52,7 +50,7 @@ public class ScheduleQueryController {
 
     @GetMapping("/all")
     public ResponseEntity<Page<ScheduleResponse>> getAll(
-            @RequestHeader("X-Owner-Id") UUID ownerId,
+            @RequestHeader("X-User-Id") UUID ownerId,
             @PageableDefault(sort = "startAt") Pageable pageable
     ) {
         Page<ScheduleResponse> page = queryScheduleService.getAllByOwner(ownerId, pageable);

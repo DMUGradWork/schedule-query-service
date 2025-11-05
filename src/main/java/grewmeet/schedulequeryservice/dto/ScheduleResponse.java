@@ -11,7 +11,10 @@ public record ScheduleResponse(
         String title,
         String description,
         LocalDateTime startAt,
-        LocalDateTime endAt
+        LocalDateTime endAt,
+        String source,
+        UUID studyGroupId,
+        UUID meetingId
 ) {
     public static ScheduleResponse from(ScheduleDocument s) {
         return new ScheduleResponse(
@@ -20,7 +23,10 @@ public record ScheduleResponse(
                 s.getTitle(),
                 s.getDescription(),
                 s.getStartAt(),
-                s.getEndAt()
+                s.getEndAt(),
+                s.getSource(),
+                s.getStudyGroupId(),
+                s.getMeetingId()
         );
     }
 }

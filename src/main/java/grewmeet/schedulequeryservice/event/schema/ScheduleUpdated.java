@@ -13,6 +13,7 @@ public record ScheduleUpdated(
         String source,
         UUID studyGroupId,
         UUID meetingId,
+        UUID datingMeetingUuid,
         long version,
         LocalDateTime occurredAt
 ) {}

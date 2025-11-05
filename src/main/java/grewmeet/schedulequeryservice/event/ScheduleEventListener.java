@@ -31,6 +31,7 @@ public class ScheduleEventListener {
                 event.source(),
                 event.studyGroupId(),
                 event.meetingId(),
+                event.datingMeetingUuid(),
                 event.version(),
                 event.occurredAt()
         );
@@ -48,6 +49,7 @@ public class ScheduleEventListener {
                 event.source(),
                 event.studyGroupId(),
                 event.meetingId(),
+                event.datingMeetingUuid(),
                 event.version(),
                 event.occurredAt()
         );

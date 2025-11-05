@@ -30,6 +30,9 @@ public record ScheduleCreated(
     LocalDateTime startAt,
     LocalDateTime endAt,
     String source,
+    UUID studyGroupId,  // STUDY source용 필드 (nullable)
+    UUID meetingId,     // STUDY source용 필드 (nullable)
+    UUID datingMeetingUuid,  // DATING source용 필드 (nullable)
     long version,
     LocalDateTime occurredAt
 ) {}
@@ -69,6 +72,9 @@ public record ScheduleUpdated(
     LocalDateTime startAt,
     LocalDateTime endAt,
     String source,
+    UUID studyGroupId,  // STUDY source용 필드 (nullable)
+    UUID meetingId,     // STUDY source용 필드 (nullable)
+    UUID datingMeetingUuid,  // DATING source용 필드 (nullable)
     long version,
     LocalDateTime occurredAt
 ) {}
@@ -174,6 +180,8 @@ public record ScheduleDeleted(
   - 식별자: id (scheduleId, UUID), ownerId (UUID)
   - 내용: title, description (nullable), startAt, endAt
   - 분류: source (CUSTOM/DATING/STUDY)
+  - STUDY 필드: studyGroupId (nullable), meetingId (nullable)
+  - DATING 필드: datingMeetingUuid (nullable)
   - 이벤트 추적: eventVersion, occurredAt, updatedAt
   - 인덱스: `ownerId_startAt_idx` (복합 인덱스)
 
